@@ -68,8 +68,23 @@ if errorlevel 1 (
     exit /b 1
 )
 
+rem 版本号只从 iss 里读，避免提示文本和真实版本对不上
+set "VER="
+for /f "tokens=3 delims= " %%V in ('findstr /b /c:"#define MyAppVer" BiliWinCpp.iss') do set "VER=%%~V"
+if not defined VER (
+    echo [错误] 无法从 BiliWinCpp.iss 读取 MyAppVer
+    pause
+    exit /b 1
+)
+
+rem 同步一份到 dist\release，作为发版 / 上传 Release 的暂存目录
+if not exist "dist\release" mkdir "dist\release"
+copy /y "dist\BiliWinCpp_Setup_%VER%.exe" "dist\release\" >nul
+copy /y "..\BiliWinCpp.exe" "dist\release\" >nul
+
 echo.
-echo 完成：%~dp0dist\BiliWinCpp_Setup_1.0.0.exe
+echo 完成：%~dp0dist\BiliWinCpp_Setup_%VER%.exe
+echo 暂存：%~dp0dist\release\
 echo.
 pause
 exit /b 0
