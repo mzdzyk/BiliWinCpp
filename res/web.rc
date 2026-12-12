@@ -1,0 +1,16 @@
+// web.rc - 把前端资源编译进 exe，交付单文件即可运行
+// 路径相对于本 rc 文件所在目录（res/），MinGW 的 windres 与 MSVC 的 rc.exe 行为一致。
+#include <windows.h>
+
+101 RCDATA "../web/index.html"
+102 RCDATA "../web/app.css"
+103 RCDATA "../web/app.js"
+
+// WebView2 引导库：内嵌一份，运行时释放到 %LOCALAPPDATA%，
+// 这样用户只需要一个 exe，不用另外拷 WebView2Loader.dll。
+104 RCDATA "../vendor/webview2/WebView2Loader.x64.dll"
+
+// 程序图标：ID 必须是最小的 1 —— 资源管理器/开始菜单/任务栏取的是资源表里
+// ID 最小的 RT_GROUP_ICON，ID 换成别的名字或数字就会退回通用白纸图标。
+// ico 内含 16/24/32/48/64/128/256 七档，windres 会自动拆成 RT_ICON + RT_GROUP_ICON。
+1 ICON "app.ico"

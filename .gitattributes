@@ -1,0 +1,31 @@
+# 行尾统一交给这里管理，避免 Windows / Linux 结账后出现整文件 diff
+* text=auto
+
+# 批处理与安装脚本必须是 CRLF，否则 cmd / Inno 解析异常
+# （build_installer.bat 是 GBK 编码，不参与任何文本转换）
+*.bat -text
+*.cmd -text
+*.iss text eol=crlf
+*.manifest text eol=crlf
+*.vcxproj text eol=crlf
+*.sln text eol=crlf
+
+# 源码与前端
+*.cpp text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+# 二进制
+*.png binary
+*.jpg binary
+*.ico binary
+*.dll binary
+*.exe binary
+*.isl -text

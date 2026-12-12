@@ -1,0 +1,47 @@
+# ---------- 构建产物 ----------
+obj/
+bin/
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.res
+
+# ---------- 安装包输出 ----------
+install/dist/
+
+# ---------- 生成物（由 build.bat / gen_ico.py / gen_isl.py 产出） ----------
+res/app.ico
+res/web.o
+
+# ---------- 本地运行产物 ----------
+downloads/
+*.m4a
+*.mp4
+*.flv
+*.m4s
+*.ass
+*.srt
+
+# ---------- 调试截图（展示图已放到 docs/screenshots） ----------
+/screenshots/
+
+# ---------- 本地配置与日志 ----------
+config.ini
+*.log
+*.bak
+biliwin_gesture.log
+
+# ---------- 编辑器 / 系统 ----------
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+Thumbs.db
+Desktop.ini
+.DS_Store

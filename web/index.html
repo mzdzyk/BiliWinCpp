@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiliWinCpp</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ==================== 侧边栏 ==================== -->
+  <aside class="sidebar">
+    <div class="brand drag">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7.5 4.5 5 2M16.5 4.5 19 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="2.5" y="5" width="19" height="16" rx="5" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.4v4.4M15.8 10.4v4.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">BiliWinCpp</span>
+        <span class="brand-tag">B 站视频下载器</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-label">功能</div>
+      <button class="nav-item is-active" data-page="home">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3 9.2 10 3.2l7 6M5.2 8.8v7.4h9.6V8.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>首页</span>
+      </button>
+      <button class="nav-item" data-page="search">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="8.8" cy="8.8" r="5.3" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>搜索视频</span>
+      </button>
+      <button class="nav-item" data-page="link">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v9.4M6.4 9.2 10 12.8l3.6-3.6M4.2 16.6h11.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>链接下载</span>
+      </button>
+      <button class="nav-item" data-page="login">
+        <svg viewBox="0 0 20 20" fill="none"><path d="M3.2 3.2h4.6v4.6H3.2zM12.2 3.2h4.6v4.6h-4.6zM3.2 12.2h4.6v4.6H3.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12.2 12.4h1.9v1.9h-1.9zM15.2 15.4h1.9v1.9h-1.9z" fill="currentColor"/></svg>
+        <span>扫码登录</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8v2.1M10 15.1v2.1M17.2 10h-2.1M4.9 10H2.8M15.1 4.9l-1.5 1.5M6.4 13.6l-1.5 1.5M15.1 15.1l-1.5-1.5M6.4 6.4 4.9 4.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="account" id="accountCard">
+        <div class="avatar" id="avatar"><span>B</span></div>
+        <div class="account-text">
+          <div class="account-name" id="accountName">未登录</div>
+          <div class="account-hint" id="accountHint">扫码登录解锁高清</div>
+        </div>
+        <svg class="account-arrow" viewBox="0 0 16 16" fill="none"><path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="version"><span class="dot-live"></span>WebView2 内核 · v2.1</div>
+    </div>
+  </aside>
+
+  <!-- ==================== 主区域 ==================== -->
+  <main class="workspace">
+    <header class="topbar drag">
+      <div class="topbar-title">
+        <div class="crumbs" id="crumbs">工作台 <span>/</span> 首页</div>
+        <div class="topbar-line">
+          <h1 id="pageTitle">首页</h1>
+          <span class="topbar-sub" id="pageSub">欢迎回来</span>
+        </div>
+      </div>
+      <div class="topbar-actions no-drag">
+        <div class="status-pill" id="statusPill"><i class="dot"></i><span id="statusText">就绪</span></div>
+        <div class="win-buttons">
+          <button class="win-btn" data-win="min" title="最小化"><svg viewBox="0 0 12 12"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          <button class="win-btn" data-win="max" title="最大化"><svg viewBox="0 0 12 12"><rect x="2.6" y="2.6" width="6.8" height="6.8" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+          <button class="win-btn win-close" data-win="close" title="关闭"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="scroller" id="scroller">
+
+      <!-- ============ 首页 ============ -->
+      <section class="page is-active" id="page-home">
+        <div class="hero">
+          <div class="hero-main">
+            <div class="hero-eyebrow">BILIWINCPP · 桌面端下载器</div>
+            <h2 class="hero-title">把 B 站视频<em>收进</em>本地硬盘</h2>
+            <p class="hero-desc">站内搜索或粘贴链接，选好清晰度一键下载。支持音视频合流 MP4、仅音频 M4A、4 线程分片与断点重试。</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="search">开始搜索</button>
+              <button class="btn btn-outline" data-goto="link">粘贴链接下载</button>
+            </div>
+            <div class="hero-badges">
+              <span>8K / 4K / 1080P60</span>
+              <span>DASH 分离流</span>
+              <span>WBI 签名</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hv-glow"></div>
+            <div class="hv-card hv-a"><span>清晰度</span><b>1080P60</b></div>
+            <div class="hv-card hv-b"><span>格式</span><b>M4A</b></div>
+            <div class="hv-card hv-c"><span>并发</span><b>×4 线程</b></div>
+            <div class="hv-ring"></div>
+          </div>
+        </div>
+
+        <div class="feature-row">
+          <div class="feature">
+            <div class="feature-icon pink"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v9.4M6.4 9.2 10 12.8l3.6-3.6M4.2 16.6h11.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="feature-title">三档下载模式</div>
+            <div class="feature-desc">音视频合流 / 仅音频 / 仅视频</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon blue"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10h4l1.6-3 2.4 6 1.8-3H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="feature-title">分片多线程</div>
+            <div class="feature-desc">Range 并发 + 备用线路</div>
+          </div>
+          <div class="feature">
+            <div class="feature-icon green"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.8 16.2 5v5c0 3.6-2.6 6.4-6.2 7.2C6.4 16.4 3.8 13.6 3.8 10V5L10 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m7.4 9.8 1.9 1.9 3.4-3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="feature-title">扫码登录</div>
+            <div class="feature-desc">官方二维码，会员清晰度</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>最近下载</h3>
+            <button class="link-btn" id="clearHistory">清空记录</button>
+          </div>
+          <div class="history" id="historyList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>运行环境</h3>
+            <span class="card-note">自动检测</span>
+          </div>
+          <div class="env-grid">
+            <div class="env-item"><span>界面内核</span><b id="envEngine">WebView2 + DirectWrite</b></div>
+            <div class="env-item"><span>合流组件</span><b id="envFfmpeg">检测中…</b></div>
+            <div class="env-item"><span>账号状态</span><b id="envAccount">未登录</b></div>
+            <div class="env-item wide"><span>保存目录</span><b class="mono ellipsis" id="envDir">—</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 搜索 ============ -->
+      <section class="page" id="page-search">
+        <div class="searchbar card">
+          <div class="searchfield">
+            <svg class="search-icon" viewBox="0 0 20 20" fill="none"><circle cx="8.8" cy="8.8" r="5.3" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="text" placeholder="搜索 B 站视频，例如：原神 / 编程教学 / 装机" autocomplete="off" spellcheck="false">
+            <button class="search-clear" id="searchClear" title="清空">✕</button>
+          </div>
+          <button class="btn btn-primary" id="searchBtn">搜索</button>
+        </div>
+
+        <div class="result-head">
+          <div class="result-summary" id="searchMeta">输入关键词开始搜索</div>
+          <div class="result-actions">
+            <button class="mini-btn" id="searchReload" title="回到第一页">重新搜索</button>
+          </div>
+        </div>
+
+        <div class="result-grid" id="resultList"></div>
+
+        <div class="pager" id="pager">
+          <button class="pager-btn" id="prevPage" disabled>上一页</button>
+          <div class="page-chips" id="pageChips"></div>
+          <button class="pager-btn" id="nextPage" disabled>下一页</button>
+        </div>
+        <div class="load-tip" id="loadTip"></div>
+      </section>
+
+      <!-- ============ 视频详情 / 下载 ============ -->
+      <section class="page" id="page-detail">
+        <button class="back-btn" id="backBtn">
+          <svg viewBox="0 0 16 16" fill="none"><path d="m10 3.5-4.5 4.5L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          返回
+        </button>
+
+        <div class="detail-head">
+          <div class="detail-cover" id="detailCover">
+            <img id="detailCoverImg" alt="">
+            <div class="cover-fallback"><svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="5" width="19" height="14" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor"/></svg></div>
+            <span class="cover-time" id="detailDuration">--:--</span>
+          </div>
+          <div class="detail-info">
+            <h2 class="detail-title" id="detailTitle">尚未解析视频</h2>
+            <div class="detail-owner">
+              <div class="owner-avatar"><img id="detailOwnerFace" alt=""><span id="detailOwnerInitial">U</span></div>
+              <span class="owner-name" id="detailOwner">—</span>
+              <span class="detail-sep">·</span>
+              <span class="detail-date" id="detailDate">—</span>
+            </div>
+            <div class="detail-stats" id="detailStats">
+              <div><b>—</b><span>播放</span></div>
+              <div><b>—</b><span>弹幕</span></div>
+              <div><b>—</b><span>点赞</span></div>
+              <div><b>—</b><span>投币</span></div>
+              <div><b>—</b><span>收藏</span></div>
+            </div>
+            <p class="detail-desc" id="detailDesc">粘贴链接解析后，这里会显示视频简介。</p>
+            <div class="detail-foot">
+              <button class="mini-btn" id="openOriginal">在浏览器打开原视频</button>
+              <span class="detail-tip" id="detailTip">清晰度上限由账号权限决定</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-cols">
+          <div class="card">
+            <div class="card-head">
+              <h3>下载设置</h3>
+              <span class="card-note" id="detailBvid">—</span>
+            </div>
+
+            <div class="field-block" id="pagesBlock">
+              <div class="field-label">分 P 选择</div>
+              <div class="page-list" id="pageList"></div>
+            </div>
+
+            <div class="field-block">
+              <div class="field-label">清晰度 <span class="hint" id="qualityHint">解析后自动获取</span></div>
+              <div class="chips" id="qualityChips"></div>
+            </div>
+
+            <div class="field-block">
+              <div class="field-label">下载内容</div>
+              <div class="seg" id="modeSeg">
+                <button class="seg-item is-active" data-mode="muxed">视频 + 音频<em>MP4</em></button>
+                <button class="seg-item" data-mode="audio">仅音频<em>M4A</em></button>
+                <button class="seg-item" data-mode="video">仅视频<em>M4S</em></button>
+              </div>
+            </div>
+
+            <div class="field-block">
+              <div class="field-label">保存目录</div>
+              <div class="inline-row">
+                <div class="textfield"><input id="dirInput" type="text" readonly></div>
+                <button class="btn btn-ghost btn-sm" id="browseBtn">浏览…</button>
+                <button class="btn btn-ghost btn-sm" id="openDirBtn">打开</button>
+              </div>
+            </div>
+
+            <div class="start-row">
+              <button class="btn btn-primary btn-lg" id="startBtn">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v9.4M6.4 9.2 10 12.8l3.6-3.6M4.2 16.6h11.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                开始下载
+              </button>
+              <button class="btn btn-outline btn-lg" id="stopBtn" disabled>停止</button>
+            </div>
+          </div>
+
+          <div class="card progress-card">
+            <div class="card-head">
+              <h3>下载进度</h3>
+              <span class="card-note" id="progressStage">等待开始</span>
+            </div>
+            <div class="progress-hero">
+              <div class="progress-num"><b id="progressPercent">0</b><span>%</span></div>
+              <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+              <div class="progress-facts">
+                <div><span>已下载</span><b id="progressDone">—</b></div>
+                <div><span>速度</span><b id="progressSpeed">—</b></div>
+                <div><span>文件</span><b class="mono ellipsis" id="progressFile">—</b></div>
+              </div>
+              <div class="progress-actions">
+                <button class="btn btn-ghost btn-sm" id="openFileBtn" disabled>打开文件</button>
+                <button class="btn btn-ghost btn-sm" id="openFolderBtn">打开目录</button>
+              </div>
+            </div>
+            <div class="log-head">日志</div>
+            <div class="log" id="logBox"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 链接下载 ============ -->
+      <section class="page" id="page-link">
+        <div class="link-wrap">
+          <div class="card link-card">
+            <div class="link-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M10.2 13.8a4.2 4.2 0 0 0 6 0l2.3-2.3a4.2 4.2 0 0 0-6-6l-1.2 1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.8 10.2a4.2 4.2 0 0 0-6 0l-2.3 2.3a4.2 4.2 0 0 0 6 6l1.2-1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h2>粘贴视频链接</h2>
+            <p>支持完整 URL、BV 号、av 号，以及 b23.tv 短链。</p>
+            <div class="link-input">
+              <input id="urlInput" type="text" placeholder="https://www.bilibili.com/video/BV1xx411c7mD" autocomplete="off" spellcheck="false">
+              <button class="btn btn-primary" id="parseBtn">解析</button>
+            </div>
+            <div class="link-samples">
+              <span>示例：</span>
+              <button class="sample" data-bv="BV1GJ411x7h7">BV1GJ411x7h7</button>
+              <button class="sample" data-bv="BV1uv411q7Mv">BV1uv411q7Mv</button>
+            </div>
+            <div class="parse-state" id="parseState"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 扫码登录 ============ -->
+      <section class="page" id="page-login">
+        <div class="login-grid">
+          <div class="card qr-card">
+            <div class="qr-frame" id="qrFrame">
+              <canvas id="qrCanvas" width="232" height="232"></canvas>
+              <div class="qr-mask" id="qrPlaceholder">
+                <div class="spinner" id="qrSpinner"></div>
+                <span id="qrPlaceholderText">点击下方按钮获取二维码</span>
+              </div>
+              <div class="qr-done" id="qrDone">
+                <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6"/><path d="m8 12.2 2.8 2.8L16.4 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>登录成功</span>
+              </div>
+            </div>
+            <div class="qr-state" id="qrStatus">等待获取</div>
+            <button class="btn btn-primary" id="qrRefresh">获取 / 刷新二维码</button>
+            <p class="qr-tip">二维码由 B 站官方登录接口生成，扫码后在手机端确认</p>
+          </div>
+
+          <div class="login-side">
+            <div class="card">
+              <div class="card-head"><h3>扫码步骤</h3></div>
+              <ol class="steps">
+                <li><span class="step-no">1</span><div><b>打开哔哩哔哩手机客户端</b><p>确保已登录你要使用的账号</p></div></li>
+                <li><span class="step-no">2</span><div><b>点击「我的」→ 右上角扫码</b><p>也可以使用「扫一扫」功能</p></div></li>
+                <li><span class="step-no">3</span><div><b>扫描左侧二维码并确认</b><p>成功后 Cookie 自动保存到本机</p></div></li>
+              </ol>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>当前账号</h3></div>
+              <div class="kv"><span>状态</span><b id="loginState">未登录</b></div>
+              <div class="kv"><span>清晰度上限</span><b id="loginQuality">480P（未登录）</b></div>
+              <div class="kv"><span>SESSDATA</span><b class="mono ellipsis" id="loginCookie">—</b></div>
+              <button class="btn btn-outline btn-sm" id="loginClear">退出登录</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 设置 ============ -->
+      <section class="page" id="page-settings">
+        <div class="card">
+          <div class="card-head">
+            <h3>账号 Cookie</h3>
+            <span class="card-note">扫码登录后自动填入，也可手动粘贴</span>
+          </div>
+          <div class="inline-row">
+            <div class="textfield grow"><input id="cookieInput" type="password" placeholder="SESSDATA=…" autocomplete="off" spellcheck="false"></div>
+            <button class="btn btn-ghost btn-sm" id="toggleCookie">显示</button>
+          </div>
+          <div class="inline-row gap-top">
+            <button class="btn btn-primary" id="saveSettings">保存设置</button>
+            <button class="btn btn-danger-ghost" id="clearCookie">清除登录状态</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>下载目录</h3></div>
+          <div class="inline-row">
+            <div class="textfield grow"><input id="settingsDir" type="text"></div>
+            <button class="btn btn-ghost btn-sm" id="settingsBrowse">浏览…</button>
+            <button class="btn btn-ghost btn-sm" id="settingsOpen">打开</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>下载偏好</h3></div>
+          <div class="pref-row">
+            <div><b>默认下载内容</b><p>新解析的视频默认使用的模式</p></div>
+            <div class="seg small" id="prefMode">
+              <button class="seg-item" data-mode="muxed">视频 + 音频</button>
+              <button class="seg-item" data-mode="audio">仅音频</button>
+              <button class="seg-item" data-mode="video">仅视频</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <div><b>复制链接后自动解析</b><p>切到「链接下载」时若剪贴板是 B 站链接，自动填入</p></div>
+            <label class="switch"><input type="checkbox" id="prefClipboard"><i></i></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>关于</h3></div>
+          <div class="about">
+            <div class="about-brand">
+              <div class="brand-mark small"><svg viewBox="0 0 24 24" fill="none"><path d="M7.5 4.5 5 2M16.5 4.5 19 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="2.5" y="5" width="19" height="16" rx="5" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 10.4v4.4M15.8 10.4v4.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+              <div>
+                <div class="about-name">BiliWinCpp <span id="aboutVersion">v2.1.0</span></div>
+                <div class="about-desc">C++ 下载内核 · WebView2 界面层</div>
+              </div>
+            </div>
+            <ul class="about-list">
+              <li>接口：WBI 签名、DASH 音视频分离、备用线路重试</li>
+              <li>合流依赖 ffmpeg（仅下载音频时不需要）</li>
+              <li>配置保存于 <span class="mono">%LOCALAPPDATA%\BiliWinCpp\config.ini</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
