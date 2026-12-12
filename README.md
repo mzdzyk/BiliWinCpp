@@ -1,5 +1,8 @@
 # BiliWinCpp
 
+[![Release](https://img.shields.io/github/v/release/mzdzyk/BiliWinCpp?label=release)](https://github.com/mzdzyk/BiliWinCpp/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Windows 桌面端的哔哩哔哩视频 / 音频下载器。C++ 下载内核 + WebView2 界面，单文件绿色版，另提供安装包。
 
 ![首页](docs/screenshots/01-home.png)
@@ -39,9 +42,11 @@ Windows 桌面端的哔哩哔哩视频 / 音频下载器。C++ 下载内核 + We
 
 ## 获取与安装
 
-**绿色版**：从 Releases 下载 `BiliWinCpp.exe`，放到任意目录双击运行，不写注册表。
+**绿色版**：下载 [BiliWinCpp.exe](https://github.com/mzdzyk/BiliWinCpp/releases/latest/download/BiliWinCpp.exe)，放到任意目录双击运行，不写注册表。
 
-**安装包**：下载 `BiliWinCpp_Setup_x.y.z.exe`，双击安装。
+**安装包**：下载 [BiliWinCpp_Setup_1.0.6.exe](https://github.com/mzdzyk/BiliWinCpp/releases/latest/download/BiliWinCpp_Setup_1.0.6.exe)，双击安装。
+
+**源码**：[BiliWinCpp-1.0.6-src.zip](https://github.com/mzdzyk/BiliWinCpp/releases/latest/download/BiliWinCpp-1.0.6-src.zip)（含 `vendor/` 依赖），或在本页右上角 `Code → Download ZIP`。
 
 | 项目 | 说明 |
 |---|---|
